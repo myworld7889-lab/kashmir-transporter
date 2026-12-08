@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://raw.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Admin | Kashmir Transporter</title>
+<style>
+:root{--ink:#12302f;--saffron:#d99a1e;--snow:#f6f8f7;--mist:#dce6e4;--red:#b3261e}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:16px/1.5 'Segoe UI',Arial,sans-serif;background:var(--snow);color:#1d2b2a;padding-bottom:90px}
+header{background:linear-gradient(135deg,#12302f,#1f5254);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.mk{width:38px;height:38px;flex:none}
+header b{font-size:1.2rem}header span{color:var(--saffron);font-size:.85rem;letter-spacing:.15em;text-transform:uppercase}
+header button{margin-left:auto}
+main{max-width:980px;margin:0 auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 4px 18px rgba(18,48,47,.08)}
+h2{font-size:1.3rem;color:var(--ink);margin-bottom:6px}h3{font-size:1.05rem;color:var(--ink);margin:18px 0 6px}
+.s,.h{color:#51615f;font-size:.88rem}.h{margin:2px 0 4px}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #b9c8c6;border-radius:10px;font:inherit;min-height:46px;background:#fff}
+textarea{resize:vertical}
+button{font:600 1rem inherit;padding:10px 16px;border:0;border-radius:10px;cursor:pointer;min-height:44px;background:var(--saffron);color:var(--ink)}
+button.g{background:var(--mist)}button.d{background:#fde8e6;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lst{margin-top:10px}.li{border:1px solid var(--mist);border-radius:8px;padding:12px;margin:10px 0;background:#fbfdfc}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px}.lh span{display:flex;gap:6px}.lh button{min-height:36px;padding:6px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:10px}
+.it{border:1px solid var(--mist);border-radius:8px;overflow:hidden;background:#fff}
+.it img{width:100%;height:130px;object-fit:cover;display:block;background:var(--mist)}
+.it .b{padding:8px}.it input{min-height:38px;font-size:.88rem;padding:7px}
+.btns{display:flex;gap:6px;margin-top:6px}.btns button{flex:1;padding:6px;min-height:36px;font-size:.9rem}
+.new{outline:3px solid var(--saffron)}
+.pub{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:12px 20px;box-shadow:0 -4px 14px rgba(0,0,0,.14);display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5}
+#msg{flex:1;min-width:180px;font-size:.92rem}.err{color:var(--red)}.ok{color:#1b6b35}
+ol{padding-left:20px;font-size:.92rem;color:#42524f}ol li{margin-bottom:4px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tile{background:#fff;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:4px;padding:18px;min-height:128px;border-radius:16px;box-shadow:0 4px 14px rgba(18,48,47,.08);border:2px solid transparent;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--saffron)}
+.tile .i{font-size:2rem;line-height:1}.tile small{font-weight:400;color:#51615f;font-size:.82rem;line-height:1.3}
+.back{margin-bottom:10px}
+#tabs h2{font-size:1.5rem}
+@media(max-width:480px){header span{display:none}}
+@media(max-width:700px){.menu{grid-template-columns:1fr 1fr;gap:10px}.tile{min-height:120px;padding:14px;font-size:.95rem}.tile small{font-size:.76rem}.row{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.it img{height:100px}}
+</style>
+</head>
+<body>
+<header><svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#d99a1e"/><path d="M5 36l13-20 8 11 5-7 12 16z" fill="#12302f"/><path d="M18 16l-4 6 4-2 3 3 2-3z" fill="#fff"/><rect x="10" y="37" width="28" height="3" rx="1.5" fill="#fff"/></svg><b>Kashmir Transporter</b><span>Admin portal</span><button class="g" id="lockb" hidden>Lock</button></header>
+<main>
+
+<section class="card" id="login">
+<h2>Sign in</h2>
+<p class="s" id="lmsg0"></p>
+<div id="fVault" hidden>
+<label for="vpp">Your passphrase</label>
+<input id="vpp" type="password" autocomplete="current-password">
+<p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button id="unlock">Unlock</button><button class="g" id="forget">Use a different token</button></p>
+</div>
+<div id="fTok">
+<label for="tok">GitHub access token</label>
+<input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+<div class="row">
+<div><label for="own">GitHub username</label><input id="own" value="myworld7889-lab" autocapitalize="off"></div>
+<div><label for="rep">Repository</label><input id="rep" value="kashmir-transporter" autocapitalize="off"></div>
+<div><label for="brn">Branch</label><input id="brn" value="main" autocapitalize="off"></div>
+</div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:16px"><input id="rem" type="checkbox" style="width:auto;min-height:0"> Remember me on this device (token is locked with a passphrase)</label>
+<div id="ppbox" hidden><label for="pp">Choose a passphrase (8+ characters)</label><input id="pp" type="password" autocomplete="new-password"></div>
+<p style="margin-top:16px"><button id="go">Sign in</button></p>
+<details style="margin-top:14px" open><summary><b>First time? How do I get a token?</b></summary>
+<ol style="margin-top:8px">
+<li>Turn on two-step login (2FA) for your GitHub account first.</li>
+<li>GitHub, then your profile picture, then <b>Settings</b>, then <b>Developer settings</b>, then <b>Personal access tokens</b>, then <b>Fine-grained tokens</b>.</li>
+<li>Click <b>Generate new token</b>. Name it "Website admin". Set an expiry (90 days is good).</li>
+<li><b>Repository access</b>: choose <b>Only select repositories</b> and pick this website's repository.</li>
+<li><b>Repository permissions</b>: set <b>Contents</b> to <b>Read and write</b>. Leave everything else off.</li>
+<li>Click <b>Generate token</b> and copy it at once. GitHub shows it only one time.</li>
+</ol></details>
+</div>
+<p id="lmsg" class="s err" style="margin-top:12px" role="alert"></p>
+</section>
+
+<div id="app" hidden>
+<div id="tabs"></div>
+<section class="card" id="panel"></section>
+</div>
+</main>
+<div class="pub" id="pubbar" hidden><button id="pub" disabled>Publish changes</button><button class="g" id="prev">Preview</button><div id="msg" role="status" aria-live="polite">No changes yet.</div></div>
+
+<script>
+if(top!==self){document.documentElement.innerHTML='';throw new Error('framed')}
+var $=function(i){return document.getElementById(i)};
+var S={cfg:null,tok:null,c:null,tpl:null,head:null,removed:[],dirty:false,tab:null,key:''};
+var IDLE=15*60*1000,idleT;
+var META={"general": ["📞", "Phone, address & offers", "Change phone numbers, WhatsApp, email, address and the top offer banner"], "seo": ["🔎", "Google & website address", "How the website looks on Google"], "home": ["🏠", "Top of the home page", "Main heading, welcome text and booking form places"], "services": ["🧭", "Services", "What you offer"], "about": ["ℹ️", "About us", "Your story and quick facts"], "vehicles": ["🚗", "Vehicles & prices", "Add vehicles and set prices"], "packages": ["🧳", "Tour packages", "Packages, prices and places you cover"], "photos": ["📷", "Photos", "Add or delete photos of guests and vehicles"], "faq": ["❓", "Questions & answers", "Common questions customers ask"], "policies": ["📄", "Policies", "Booking, cancellation and privacy text"], "contact": ["✉️", "Contact section", "Titles in the contact area at the bottom"]};
+
+/* ---------- what can be edited ---------- */
+var T=function(k,l,h){return{k:k,l:l,h:h}},A=function(k,l,h,r){return{k:k,l:l,h:h,t:'area',r:r||3}},LN=function(k,l,h){return{k:k,l:l,h:h,t:'lines',r:5}};
+var SCHEMA=[
+{id:'general',t:'Business & contact',f:[T('brand','Business name'),T('logo1','Logo, first line'),T('logo2','Logo, second line'),T('company','Company name'),
+ T('wa','WhatsApp number','Digits only, with country code, no plus. Example: 919797266548. Every booking message is sent to this number.'),
+ T('phone1','Phone number 1','Write it as customers should see it. Example: +91 97972 66548'),T('phone2','Phone number 2 (optional)'),T('email','Email (optional)'),
+ T('street','Street or area'),T('city','City'),T('postcode','Postcode'),T('region','State or region'),
+ T('banner','Top banner message (optional)','Shows a gold bar above the menu, for example a winter offer. Leave empty to hide it.')]},
+{id:'seo',t:'Google & web address',f:[T('siteUrl','Website address','The real address of the website, starting with https://. Example: https://www.kashmirtransporter.com/'),
+ T('title','Page title on Google','Best under 65 characters.'),A('desc','Description on Google','Best under 160 characters.')]},
+{id:'home',t:'Home page top',f:[T('h1','Main heading'),A('lead','Text under the heading'),T('cta2','Second button text'),
+ LN('pickups','Pickup places in the booking form','One place per line.'),T('formNote','Small note under the booking button')]},
+{id:'services',t:'Services',f:[T('servicesTitle','Section title'),A('servicesIntro','Short text under the title'),
+ {k:'services',t:'list',l:'Services',n:'Service',i:[T('title','Service name'),A('text','Description')]}]},
+{id:'about',t:'About',f:[T('aboutTitle','Section title'),A('aboutText','About text','Leave a blank line between paragraphs.',8),
+ {k:'facts',t:'list',l:'Quick facts (the boxes beside the text)',n:'Fact',i:[T('label','Heading'),T('text','Text')]}]},
+{id:'vehicles',t:'Vehicles & prices',f:[T('vehiclesTitle','Section title'),A('vehiclesIntro','Short text under the title'),
+ {k:'vehicles',t:'list',l:'Vehicles',n:'Vehicle',i:[T('name','Vehicle name'),A('desc','Description'),T('price','Price (optional)','Example: From ₹3,500 per day. Leave empty to hide the price.')]}]},
+{id:'packages',t:'Packages & places',f:[T('packagesTitle','Section title'),
+ {k:'packages',t:'list',l:'Tour packages',n:'Package',i:[T('name','Package name'),T('duration','Duration','Example: 4 nights, 5 days'),A('desc','Description'),T('price','Price (optional)','Example: ₹25,000 per person')]},
+ LN('places','Places we cover','One place per line.')]},
+{id:'photos',t:'Photos',f:[T('guestsTitle','Guest photos: title'),A('guestsIntro','Guest photos: text'),T('fleetTitle','Vehicle photos: title'),A('fleetIntro','Vehicle photos: text')]},
+{id:'faq',t:'Questions (FAQ)',f:[T('faqTitle','Section title'),{k:'faqs',t:'list',l:'Questions and answers',n:'Question',i:[T('q','Question'),A('a','Answer')]}]},
+{id:'policies',t:'Policies',f:[T('policiesTitle','Section title'),A('policiesIntro','Short text under the title'),
+ {k:'policies',t:'list',l:'Policies',n:'Policy',i:[T('title','Policy name'),A('body','Text','Leave a blank line between paragraphs.',6)]}]},
+{id:'contact',t:'Contact section',f:[T('contactTitle','Contact title'),A('contactText','Text under the title'),T('officeTitle','Office title')]}
+];
+
+/* ---------- helpers ---------- */
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function b64dec(b){var bin=atob(String(b).replace(/\s/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+function b64enc(t){var u=new TextEncoder().encode(t),s='';for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function get(o,p){return p.split('.').reduce(function(a,k){return a==null?a:a[k]},o)}
+function set(o,p,v){var a=p.split('.'),l=a.pop(),t=a.reduce(function(x,k){return x[k]},o);t[l]=v}
+function say(t,c){var m=$('msg');m.textContent=t;m.className=c||''}
+function eb(){return S.cfg.branch.split('/').map(encodeURIComponent).join('/')}
+function dirty(){S.dirty=true;$('pub').disabled=false;say('You have changes that are not published yet.')}
+
+async function gh(path,method,body){
+  var u='https://api.github.com/repos/'+S.cfg.owner+'/'+S.cfg.repo+'/'+path;
+  var h={Authorization:'Bearer '+S.tok,Accept:'application/vnd.github+json'};
+  if(body)h['Content-Type']='application/json';
+  var r=await fetch(u,{method:method||'GET',headers:h,body:body?JSON.stringify(body):undefined,cache:'no-store'});
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok){var e=new Error(j.message||('Error '+r.status));e.status=r.status;throw e}
+  return j;
+}
+function friendly(e){
+  if(e.status===401)return 'GitHub did not accept that token. It may be wrong or expired.';
+  if(e.status===403)return 'The token is not allowed to do that. It needs "Contents: Read and write" for this repository.';
+  if(e.status===404)return 'Repository or branch not found, or the token has no access to it. Check the names and the token settings.';
+  if(e.status===422)return 'GitHub rejected the update. Reload this page and try again.';
+  return e.message||'Something went wrong.';
+}
+
+/* ---------- build the website from template + content ---------- */
+function build(tpl,c,pv,cfg){
+  var wa=String(c.wa||'').replace(/\D/g,''),tel=function(p){return '+'+String(p||'').replace(/\D/g,'')};
+  var url=String(c.siteUrl||'').trim().replace(/\/*$/,'/');
+  var wl=function(m){return 'https://wa.me/'+wa+'?text='+encodeURIComponent(m)};
+  var L=function(a,k){return(a||[]).filter(function(x){return x&&String(x[k]||'').trim()})};
+  var paras=function(t){return String(t||'').split(/\n\s*\n/).map(function(x){return x.trim()}).filter(Boolean).map(function(x){return '<p>'+esc(x).replace(/\n/g,'<br>')+'</p>'}).join('')};
+  var raw=cfg?'https://raw.githubusercontent.com/'+cfg.owner+'/'+cfg.repo+'/'+cfg.branch+'/photos/':'photos/';
+  var fig=function(it){var src=pv?(it.thumb||raw+it.file):'photos/'+it.file;
+    return '<figure><img src="'+esc(src)+'" alt="'+esc(it.alt)+'" width="'+esc(it.w)+'" height="'+esc(it.h)+'" loading="lazy" decoding="async"><figcaption>'+esc(it.alt)+'</figcaption></figure>'};
+  var intro=function(t){return t&&String(t).trim()?'<p class="intro">'+esc(t)+'</p>':''};
+  var P={};
+  var sv=L(c.services,'title');
+  P.S_SERVICES=sv.length?'<section id="services"><div class="wrap"><h2>'+esc(c.servicesTitle)+'</h2>'+intro(c.servicesIntro)+'<div class="services">'+sv.map(function(x){return '<div><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></div>'}).join('')+'</div></div></section>':'';
+  var fc=L(c.facts,'label');
+  P.S_ABOUT=(String(c.aboutText||'').trim()||fc.length)?'<section id="about"><div class="wrap about"><div><h2>'+esc(c.aboutTitle)+'</h2>'+paras(c.aboutText)+'</div>'+(fc.length?'<ul class="facts">'+fc.map(function(x){return '<li><b>'+esc(x.label)+'</b>'+esc(x.text)+'</li>'}).join('')+'</ul>':'')+'</div></section>':'';
+  var vh=L(c.vehicles,'name');
+  P.S_FLEET=vh.length?'<section class="fleet" id="fleet"><div class="wrap"><h2>'+esc(c.vehiclesTitle)+'</h2>'+intro(c.vehiclesIntro)+'<div class="cars">'+vh.map(function(x){
+    return '<div class="car"><h3>'+esc(x.name)+'</h3><p>'+esc(x.desc)+'</p>'+(String(x.price||'').trim()?'<div class="price">'+esc(x.price)+'</div>':'')+'<a href="'+esc(wl('Hello, I want to book the '+x.name))+'" target="_blank" rel="noopener">Book on WhatsApp</a></div>'}).join('')+'</div></div></section>':'';
+  var pk=L(c.packages,'name'),pl=(c.places||[]).filter(function(x){return String(x).trim()});
+  P.S_PACKAGES=(pk.length||pl.length)?'<section id="packages"><div class="wrap"><h2>'+esc(c.packagesTitle)+'</h2>'+(pk.length?'<div class="pk">'+pk.map(function(x){
+    return '<div class="pack"><h3>'+esc(x.name)+'</h3>'+(x.duration?'<p class="d">'+esc(x.duration)+'</p>':'')+'<p>'+esc(x.desc)+'</p>'+(String(x.price||'').trim()?'<p class="pp">'+esc(x.price)+'</p>':'')+'<a href="'+esc(wl('Hello, I want to enquire about the '+x.name))+'" target="_blank" rel="noopener">Enquire on WhatsApp</a></div>'}).join('')+'</div>':'')+
+    (pl.length?'<div class="places" aria-label="Places we cover">'+pl.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>':'')+'</div></section>':'';
+  var gu=c.guests||[],fl=c.fleet||[];
+  P.S_GALLERY=(gu.length||fl.length)?'<section id="guests"><div class="wrap">'+
+    (gu.length?'<h2>'+esc(c.guestsTitle)+'</h2>'+intro(c.guestsIntro)+'<div class="gal three plain" id="gal">\n'+gu.map(fig).join('\n')+'\n</div>':'')+
+    (fl.length?'<h2'+(gu.length?' style="margin-top:56px"':'')+'>'+esc(c.fleetTitle)+'</h2>'+intro(c.fleetIntro)+'<div class="gal fleet plain" id="fleetgal">\n'+fl.map(fig).join('\n')+'\n</div>':'')+'</div></section>':'';
+  var fq=L(c.faqs,'q');
+  P.S_FAQ=fq.length?'<section id="faq"><div class="wrap"><h2>'+esc(c.faqTitle)+'</h2>'+fq.map(function(x){return '<details><summary>'+esc(x.q)+'</summary><p>'+esc(x.a)+'</p></details>'}).join('')+'</div></section>':'';
+  var po=L(c.policies,'title');
+  P.S_POLICIES=po.length?'<section id="policies"><div class="wrap"><h2>'+esc(c.policiesTitle)+'</h2>'+intro(c.policiesIntro)+po.map(function(x){return '<details><summary>'+esc(x.title)+'</summary>'+paras(x.body)+'</details>'}).join('')+'</div></section>':'';
+  var nav=[['services','Services',P.S_SERVICES],['about','About',P.S_ABOUT],['fleet','Vehicles',P.S_FLEET],['packages','Packages',P.S_PACKAGES],['guests','Gallery',P.S_GALLERY],['faq','FAQ',P.S_FAQ],['contact','Contact',1]]
+    .filter(function(n){return n[2]}).map(function(n){return '<a href="#'+n[0]+'">'+n[1]+'</a>'}).join('');
+  var pick=(c.pickups||[]).filter(function(x){return String(x).trim()});
+  var ph=[c.phone1,c.phone2].filter(function(x){return x&&String(x).replace(/\D/g,'')});
+  var og=(gu[0]||fl[0]);
+  var ld=[{'@context':'https://schema.org','@type':'TaxiService',name:c.brand,alternateName:c.company,url:url,image:og?url+'photos/'+og.file:undefined,
+    telephone:ph.map(tel),email:c.email||undefined,address:{'@type':'PostalAddress',streetAddress:c.street,addressLocality:c.city,addressRegion:c.region,postalCode:c.postcode,addressCountry:'IN'},areaServed:pl,description:c.desc}];
+  if(fq.length)ld.push({'@context':'https://schema.org','@type':'FAQPage',mainEntity:fq.map(function(x){return{'@type':'Question',name:x.q,acceptedAnswer:{'@type':'Answer',text:x.a}}})});
+  var addr=[c.street,[c.city,c.postcode].filter(Boolean).join(' '),c.region].filter(function(x){return x&&String(x).trim()}).map(esc).join('<br>');
+  var R={title:esc(c.title),desc:esc(c.desc),url:esc(url),brand:esc(c.brand),company:esc(c.company),logo1:esc(c.logo1),logo2:esc(c.logo2),
+    OGIMG:og?'<meta property="og:image" content="'+esc(url+'photos/'+og.file)+'">\n':'',
+    JSONLD:JSON.stringify(ld).replace(/</g,'\\u003c'),
+    BANNER:String(c.banner||'').trim()?'<div class="banner">'+esc(c.banner)+'</div>\n':'',
+    NAV:nav,h1:esc(c.h1),lead:esc(c.lead),tel1:esc(tel(c.phone1)),phone1:esc(c.phone1),cta2:esc(c.cta2),cta2Href:P.S_PACKAGES?'#packages':'#contact',
+    PICKUPS:(pick.length?pick:['Other']).map(function(x){return '<option>'+esc(x)+'</option>'}).join(''),
+    VOPTS:(vh.length?vh.map(function(x){return x.name}):['Any vehicle']).map(function(x){return '<option>'+esc(x)+'</option>'}).join(''),
+    formNote:esc(c.formNote),contactTitle:esc(c.contactTitle),contactText:esc(c.contactText),officeTitle:esc(c.officeTitle),
+    PHONES:ph.length?'<p>'+ph.map(function(x){return '<a href="tel:'+esc(tel(x))+'">'+esc(x)+'</a>'}).join('<br>')+'</p>\n':'',
+    EMAIL:String(c.email||'').trim()?'<p><a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a></p>\n':'',
+    ADDRESS:'<p><strong>'+esc(c.company)+'</strong>'+(addr?'<br>'+addr:'')+'</p>\n',
+    year:String(new Date().getFullYear()),
+    FOOTLINKS:(P.S_ABOUT?' &nbsp;|&nbsp; <a href="#about">About</a>':'')+(P.S_POLICIES?' &nbsp;|&nbsp; <a href="#policies">Policies</a>':''),
+    wa:wa};
+  Object.keys(P).forEach(function(k){R[k]=P[k]});
+  return tpl.replace(/\{\{(\w+)\}\}/g,function(m,k){return k in R?R[k]:m});
+}
+function validate(c){
+  var e=[],d=function(x){return String(x||'').replace(/\D/g,'')};
+  if(!String(c.brand||'').trim())e.push('Business name cannot be empty.');
+  if(d(c.wa).length<8||d(c.wa).length>15)e.push('WhatsApp number must be 8 to 15 digits with the country code.');
+  if(d(c.phone1).length<8)e.push('Phone number 1 looks too short.');
+  if(String(c.phone2||'').trim()&&d(c.phone2).length<8)e.push('Phone number 2 looks too short.');
+  if(String(c.email||'').trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email))e.push('The email address does not look right.');
+  if(!/^https:\/\/[^\s/]+/.test(String(c.siteUrl||'').trim()))e.push('Website address must start with https://');
+  if(!String(c.title||'').trim())e.push('The Google page title cannot be empty.');
+  if(!String(c.h1||'').trim())e.push('The main heading cannot be empty.');
+  return e;
+}
+function cleanContent(c){return JSON.parse(JSON.stringify(c,function(k,v){return(k==='isNew'||k==='b64'||k==='thumb')?undefined:v}))}
+
+/* ---------- screens ---------- */
+function showLogin(msg){
+  $('app').hidden=true;$('pubbar').hidden=true;$('lockb').hidden=true;$('login').hidden=false;$('lmsg').textContent='';
+  $('lmsg0').textContent=msg||'Your token stays in this browser and is sent only to GitHub.';
+  var v=null;try{v=localStorage.getItem('kt_vault')}catch(x){}
+  $('fVault').hidden=!v;$('fTok').hidden=!!v;
+  $('rem').parentNode.hidden=!(window.crypto&&crypto.subtle);
+}
+function showApp(){$('login').hidden=true;$('app').hidden=false;$('pubbar').hidden=false;$('lockb').hidden=false;view();bump()}
+function bump(){clearTimeout(idleT);if(S.tok)idleT=setTimeout(function(){lock('Locked after 15 minutes without activity. Sign in again to continue. Your changes are kept.')},IDLE)}
+function lock(msg){S.tok=null;clearTimeout(idleT);showLogin(msg)}
+['click','keydown','input','touchstart'].forEach(function(ev){addEventListener(ev,bump,{passive:true})});
+
+async function load(){
+  S.head=(await gh('git/ref/heads/'+eb())).object.sha;
+  var rd=async function(p){return b64dec((await gh('contents/'+p+'?ref='+S.head)).content)};
+  try{S.tpl=await rd('template.html');S.c=JSON.parse(await rd('content.json'))}
+  catch(e){if(e.status===404)throw new Error('template.html or content.json is missing in the repository. Upload every file from the zip first.');throw e}
+  ['pickups','places','services','facts','vehicles','packages','guests','fleet','faqs','policies'].forEach(function(k){if(!Array.isArray(S.c[k]))S.c[k]=[]});
+  S.removed=[];S.dirty=false;$('pub').disabled=true;say('No changes yet.');
+}
+async function enter(tok,cfg){
+  if(!/^[\w.-]+$/.test(cfg.owner)||!/^[\w.-]+$/.test(cfg.repo)||!cfg.branch)throw new Error('Check the username, repository and branch.');
+  var key=cfg.owner+'/'+cfg.repo+'/'+cfg.branch;
+  S.tok=tok;S.cfg=cfg;
+  try{if(S.c&&S.key===key){await gh('git/ref/heads/'+eb())}else{await load();S.key=key}}
+  catch(e){S.tok=null;throw e}
+  showApp();
+}
+
+/* ---------- passphrase vault for the token ---------- */
+function u8b(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function b8u(b){var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+async function dkey(pass,salt){var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:310000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function vaultSave(tok,cfg,pass){
+  var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await dkey(pass,salt);
+  var ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(tok)));
+  localStorage.setItem('kt_vault',JSON.stringify({cfg:cfg,s:u8b(salt),i:u8b(iv),c:u8b(ct)}));
+}
+async function vaultOpen(pass){
+  var v=JSON.parse(localStorage.getItem('kt_vault')),k=await dkey(pass,b8u(v.s));
+  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b8u(v.i)},k,b8u(v.c));
+  return{tok:new TextDecoder().decode(pt),cfg:v.cfg};
+}
+$('rem').onchange=function(){$('ppbox').hidden=!this.checked};
+$('go').onclick=async function(){
+  var tok=$('tok').value.trim(),cfg={owner:$('own').value.trim(),repo:$('rep').value.trim(),branch:$('brn').value.trim()||'main'};
+  $('lmsg').textContent='';
+  if(!tok){$('lmsg').textContent='Paste your token first.';return}
+  if($('rem').checked&&$('pp').value.length<8){$('lmsg').textContent='Choose a passphrase of at least 8 characters.';return}
+  $('go').disabled=true;
+  try{await enter(tok,cfg);
+    if($('rem').checked)try{await vaultSave(tok,cfg,$('pp').value)}catch(x){say('Signed in, but the token could not be remembered on this device.','err')}
+    $('tok').value='';$('pp').value=''}
+  catch(e){$('lmsg').textContent=friendly(e)}
+  $('go').disabled=false;
+};
+$('unlock').onclick=async function(){
+  $('lmsg').textContent='';$('unlock').disabled=true;
+  try{var o;try{o=await vaultOpen($('vpp').value)}catch(x){throw new Error('Wrong passphrase.')}
+    await enter(o.tok,o.cfg);$('vpp').value=''}
+  catch(e){$('lmsg').textContent=friendly(e)}
+  $('unlock').disabled=false;
+};
+$('forget').onclick=function(){try{localStorage.removeItem('kt_vault')}catch(x){}showLogin()};
+$('lockb').onclick=function(){lock('Locked.')};
+
+/* ---------- editor ---------- */
+function renderMenu(){
+  $('tabs').innerHTML='<h2>What would you like to change?</h2><p class="s" style="margin-bottom:14px">Tap a box, make your changes, then press <b>Publish changes</b> at the bottom.</p><div class="menu">'+
+  SCHEMA.map(function(t){var m=META[t.id];return '<button class="tile" data-tab="'+t.id+'"><span class="i">'+m[0]+'</span>'+esc(m[1])+'<small>'+esc(m[2])+'</small></button>'}).join('')+'</div>';
+}
+function view(){var m=S.tab===null;$('tabs').hidden=!m;$('panel').hidden=m;if(m)renderMenu();else renderPanel();window.scrollTo(0,0)}
+function fld(f,base){
+  var p=base?base+'.'+f.k:f.k,v=get(S.c,p),id='f_'+p.replace(/\./g,'_'),hint=f.h?'<p class="h">'+esc(f.h)+'</p>':'';
+  if(f.t==='list'){
+    var arr=Array.isArray(v)?v:[],blank={};f.i.forEach(function(s){blank[s.k]=''});
+    return '<div class="lst"><h3>'+esc(f.l)+'</h3>'+hint+arr.map(function(it,n){
+      var d=' data-p="'+p+'" data-i="'+n+'"';
+      return '<div class="li"><div class="lh"><b>'+esc(f.n)+' '+(n+1)+'</b><span><button class="g" data-a="lup"'+d+' aria-label="Move up">&uarr;</button><button class="g" data-a="ldn"'+d+' aria-label="Move down">&darr;</button><button class="d" data-a="lrm"'+d+'>Delete</button></span></div>'+f.i.map(function(s){return fld(s,p+'.'+n)}).join('')+'</div>'}).join('')+
+      '<button data-a="ladd" data-p="'+p+'" data-new="'+esc(JSON.stringify(blank))+'">+ Add '+esc(f.n.toLowerCase())+'</button></div>';
+  }
+  var lab='<label for="'+id+'">'+esc(f.l)+'</label>'+hint;
+  if(f.t==='area')return lab+'<textarea id="'+id+'" rows="'+f.r+'" data-p="'+p+'" data-t="text">'+esc(v)+'</textarea>';
+  if(f.t==='lines')return lab+'<textarea id="'+id+'" rows="'+f.r+'" data-p="'+p+'" data-t="lines">'+esc((v||[]).join('\n'))+'</textarea>';
+  return lab+'<input id="'+id+'" data-p="'+p+'" data-t="text" value="'+esc(v)+'">';
+}
+function renderPanel(){
+  var t=SCHEMA.filter(function(x){return x.id===S.tab})[0],m=META[t.id],y=window.scrollY,f=t.f.map(function(x){return fld(x,'')}).join('');
+  $('panel').innerHTML='<button class="g back" data-tab="">&larr; Back to menu</button><h2>'+m[0]+' '+esc(m[1])+'</h2><p class="s">'+esc(m[2])+'</p>'+
+    (t.id==='photos'?photosUI()+'<h3>Titles above the photos</h3>'+f:f)+'<button class="g back" data-tab="" style="margin-top:20px">&larr; Back to menu</button>';
+  if(t.id==='photos')renderPhotos();
+  window.scrollTo(0,y);
+}
+
+/* ---------- photos ---------- */
+function photosUI(){
+  return '<div class="lst"><h3>Add photos</h3><p class="h">Photos are shrunk automatically so the website stays fast.</p><div class="row">'+
+  '<div><label for="sec">Where should they go?</label><select id="sec"><option value="guests">Guest photos</option><option value="fleet">Vehicle photos</option></select></div>'+
+  '<div><label for="cap">Caption (optional)</label><input id="cap" placeholder="e.g. Family trip to Gulmarg"></div>'+
+  '<div><label for="files">Choose photos</label><input id="files" type="file" accept="image/*" multiple></div></div>'+
+  '<p style="margin-top:14px"><button id="add">Add to list</button></p></div>'+
+  '<h3>Guest photos</h3><div class="grid" id="l-guests"></div><h3>Vehicle photos</h3><div class="grid" id="l-fleet"></div>';
+}
+function thumb(it){return it.thumb||'https://raw.githubusercontent.com/'+S.cfg.owner+'/'+S.cfg.repo+'/'+S.cfg.branch+'/photos/'+it.file}
+function renderPhotos(){
+  ['guests','fleet'].forEach(function(k){
+    var box=$('l-'+k);if(!box)return;
+    box.innerHTML=S.c[k].length?S.c[k].map(function(it,i){var d=' data-k="'+k+'" data-i="'+i+'"';
+      return '<div class="it'+(it.isNew?' new':'')+'"><img src="'+esc(thumb(it))+'" alt="" loading="lazy"><div class="b"><input class="pc"'+d+' value="'+esc(it.alt)+'" aria-label="Caption">'+
+      '<div class="btns"><button class="g" data-a="pup"'+d+' aria-label="Move earlier">&larr;</button><button class="g" data-a="pdn"'+d+' aria-label="Move later">&rarr;</button><button class="d" data-a="prm"'+d+'>Delete</button></div></div></div>'}).join(''):'<p class="s">No photos here yet.</p>';
+  });
+}
+async function shrink(file){
+  var bmp;
+  try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}
+  catch(x){bmp=await new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im)};im.onerror=no;im.src=URL.createObjectURL(file)})}
+  var w=bmp.width,h=bmp.height,s=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  var url=c.toDataURL('image/jpeg',.82);return{url:url,b64:url.split(',')[1],w:c.width,h:c.height};
+}
+async function addPhotos(){
+  var fs=[].slice.call($('files').files);
+  if(!fs.length){say('Choose at least one photo first.','err');return}
+  var k=$('sec').value,cap=$('cap').value.trim();$('add').disabled=true;say('Preparing photos...');
+  try{
+    for(var n=0;n<fs.length;n++){
+      var f=fs[n],r=await shrink(f),slug=f.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'photo';
+      S.c[k].push({file:slug+'-'+Date.now().toString(36)+n+'.jpg',alt:cap||'Kashmir Transporter photo',w:r.w,h:r.h,isNew:true,b64:r.b64,thumb:r.url});
+    }
+    $('files').value='';$('cap').value='';dirty();renderPhotos();say('Photos added. Check the captions, then press Publish changes.','ok');
+  }catch(x){say('Could not read that photo. Try a JPG or PNG.','err')}
+  $('add').disabled=false;
+}
+
+/* ---------- clicks and typing ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target,b=t.closest&&t.closest('button');if(!b||!S.c)return;
+  if('tab' in b.dataset){S.tab=b.dataset.tab||null;view();return}
+  if(b.id==='add'){addPhotos();return}
+  var a=b.dataset.a;if(!a)return;
+  if(a[0]==='p'){
+    var L=S.c[b.dataset.k],i=+b.dataset.i;
+    if(a==='prm'){if(!confirm('Delete this photo from the website?'))return;var it=L.splice(i,1)[0];if(!it.isNew)S.removed.push(it.file)}
+    else{var j=a==='pup'?i-1:i+1;if(j<0||j>=L.length)return;var x=L[i];L[i]=L[j];L[j]=x}
+    dirty();renderPhotos();return;
+  }
+  var arr=get(S.c,b.dataset.p),n=+b.dataset.i;
+  if(a==='ladd')arr.push(JSON.parse(b.dataset.new));
+  else if(a==='lrm'){if(!confirm('Delete this item?'))return;arr.splice(n,1)}
+  else{var m=a==='lup'?n-1:n+1;if(m<0||m>=arr.length)return;var y=arr[n];arr[n]=arr[m];arr[m]=y}
+  dirty();renderPanel();
+});
+document.addEventListener('input',function(e){
+  var t=e.target;if(!S.c)return;
+  if(t.classList&&t.classList.contains('pc')){S.c[t.dataset.k][+t.dataset.i].alt=t.value;dirty();return}
+  if(t.dataset&&t.dataset.p){set(S.c,t.dataset.p,t.dataset.t==='lines'?t.value.split('\n').map(function(x){return x.trim()}).filter(Boolean):t.value);dirty()}
+});
+window.addEventListener('beforeunload',function(e){if(S.dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- preview and publish ---------- */
+$('prev').onclick=function(){
+  var errs=validate(S.c);if(errs.length){say(errs[0],'err');return}
+  var html=build(S.tpl,S.c,true,S.cfg),u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  window.open(u,'_blank');
+};
+function sitemap(url){return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>'+esc(url)+'</loc><lastmod>'+new Date().toISOString().slice(0,10)+'</lastmod><priority>1.0</priority></url>\n</urlset>\n'}
+$('pub').onclick=async function(){
+  var errs=validate(S.c);if(errs.length){say(errs[0],'err');return}
+  $('pub').disabled=true;
+  try{
+    say('Checking the website...');
+    var h=(await gh('git/ref/heads/'+eb())).object.sha;
+    if(h!==S.head)throw new Error('The website was changed somewhere else since you opened this page. Reload this page and make your changes again.');
+    var base=(await gh('git/commits/'+h)).tree.sha,tree=[];
+    var blob=async function(b64){return(await gh('git/blobs','POST',{content:b64,encoding:'base64'})).sha};
+    var add=async function(path,b64){tree.push({path:path,mode:'100644',type:'blob',sha:await blob(b64)})};
+    var news=S.c.guests.concat(S.c.fleet).filter(function(x){return x.isNew});
+    for(var i=0;i<news.length;i++){say('Uploading photo '+(i+1)+' of '+news.length+'...');await add('photos/'+news[i].file,news[i].b64)}
+    say('Saving your changes...');
+    var c=cleanContent(S.c),url=String(c.siteUrl).trim().replace(/\/*$/,'/');
+    await add('content.json',b64enc(JSON.stringify(c,null,2)+'\n'));
+    await add('index.html',b64enc(build(S.tpl,c,false,null)));
+    await add('sitemap.xml',b64enc(sitemap(url)));
+    await add('robots.txt',b64enc('User-agent: *\nAllow: /\nDisallow: /template.html\nDisallow: /content.json\n\nSitemap: '+url+'sitemap.xml\n'));
+    if(S.removed.length){
+      var ex={};(await gh('git/trees/'+base+'?recursive=1')).tree.forEach(function(x){ex[x.path]=1});
+      S.removed.forEach(function(f){if(ex['photos/'+f])tree.push({path:'photos/'+f,mode:'100644',type:'blob',sha:null})});
+    }
+    say('Publishing...');
+    var nt=(await gh('git/trees','POST',{base_tree:base,tree:tree})).sha;
+    var nc=(await gh('git/commits','POST',{message:'Update website content from admin portal',tree:nt,parents:[h]})).sha;
+    await gh('git/refs/heads/'+eb(),'PATCH',{sha:nc,force:false});
+    S.head=nc;S.removed=[];S.dirty=false;
+    S.c.guests.concat(S.c.fleet).forEach(function(x){delete x.isNew;delete x.b64;delete x.thumb});
+    renderPanel();say('Published. The website shows the changes in about 1 to 2 minutes.','ok');
+  }catch(e){say('Could not publish: '+friendly(e),'err');$('pub').disabled=false}
+};
+
+showLogin();
+</script>
+</body>
+</html>
