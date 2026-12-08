@@ -1,0 +1,293 @@
+{
+  "brand": "Kashmir Transporter",
+  "logo1": "Kashmir",
+  "logo2": "Transporter",
+  "company": "Qalall Tours & Travels",
+  "wa": "919797266548",
+  "phone1": "+91 97972 66548",
+  "phone2": "+91 94194 09729",
+  "email": "qalalltourtravels@gmail.com",
+  "street": "Habak Crossings",
+  "city": "Srinagar",
+  "postcode": "190006",
+  "region": "Jammu & Kashmir",
+  "banner": "",
+  "siteUrl": "https://www.kashmirtransporter.com/",
+  "title": "Kashmir Taxi & Car Rental | Srinagar Airport Taxi | Kashmir Transporter",
+  "desc": "Book Srinagar airport taxi, Kashmir sightseeing cars, Tempo Traveller and tour packages to Gulmarg, Pahalgam, Sonamarg, Jammu and Leh Ladakh. Book on WhatsApp.",
+  "h1": "Taxi & car rental across Kashmir",
+  "lead": "Srinagar airport taxi, sightseeing cars and tour transport to Gulmarg, Pahalgam, Sonamarg, Jammu and Leh Ladakh, with local drivers who know the roads.",
+  "cta2": "See tour packages",
+  "pickups": [
+    "Srinagar Airport",
+    "Srinagar Bus Stand",
+    "Srinagar Hotel",
+    "Jammu Airport",
+    "Jammu Railway Station",
+    "Katra Hotel"
+  ],
+  "formNote": "Your details go straight to our WhatsApp chat. We reply with the fare.",
+  "servicesTitle": "What we do",
+  "servicesIntro": "Book early for airport transfers and long routes, especially in the tourist season.",
+  "services": [
+    {
+      "title": "Airport and station transfers",
+      "text": "Pickup and drop at Srinagar Airport, Srinagar Bus Stand, Jammu Airport, Jammu Railway Station and Katra hotels."
+    },
+    {
+      "title": "Sightseeing by car",
+      "text": "Day trips and multi-day routes to Gulmarg, Pahalgam, Sonamarg, Yousmarg, Kargil and Leh Ladakh."
+    },
+    {
+      "title": "Vaishno Devi and Kashmir routes",
+      "text": "Combined Katra and Kashmir journeys, planned with one driver and one vehicle from start to finish."
+    }
+  ],
+  "aboutTitle": "About Kashmir Transporter",
+  "aboutText": "Kashmir Transporter is run by Qalall Tours & Travels from Habak Crossings in Srinagar. We provide taxi, car rental and tour transport across Jammu and Kashmir and Leh Ladakh.\n\nWe work with local drivers who know the mountain roads, the weather and the routes. Our cars, Tempo Travellers and coaches suit families, couples and large groups.\n\nWhether you need an airport pickup, a day of sightseeing in Gulmarg or Pahalgam, or a full tour package, tell us your plan on WhatsApp and we will suggest the right vehicle and a fare.",
+  "facts": [
+    {
+      "label": "Based in",
+      "text": "Habak Crossings, Srinagar 190006"
+    },
+    {
+      "label": "Where we go",
+      "text": "Srinagar, Gulmarg, Pahalgam, Sonamarg, Yousmarg, Kargil, Leh Ladakh, Jammu and Katra"
+    },
+    {
+      "label": "What we offer",
+      "text": "Airport transfers, sightseeing, tour packages and group travel"
+    },
+    {
+      "label": "How to book",
+      "text": "Use the form to message us on WhatsApp, or call +91 97972 66548"
+    }
+  ],
+  "vehiclesTitle": "Our vehicles",
+  "vehiclesIntro": "Choose by group size and route. Not sure? Call us and we will suggest one.",
+  "vehicles": [
+    {
+      "name": "Toyota Innova",
+      "desc": "Comfortable for families on long mountain roads.",
+      "price": ""
+    },
+    {
+      "name": "Tavera",
+      "desc": "Roomy and practical for small groups.",
+      "price": ""
+    },
+    {
+      "name": "Toyota Qualis",
+      "desc": "A sturdy choice for sightseeing days.",
+      "price": ""
+    },
+    {
+      "name": "Tata Indigo",
+      "desc": "Economical for couples and airport transfers.",
+      "price": ""
+    },
+    {
+      "name": "Tempo Traveller",
+      "desc": "For larger groups and family gatherings.",
+      "price": ""
+    }
+  ],
+  "packagesTitle": "Tour packages",
+  "packages": [
+    {
+      "name": "Houseboat package",
+      "duration": "4 nights, 5 days",
+      "desc": "Srinagar, Sonamarg, Gulmarg and Pahalgam, with a stay on the lake.",
+      "price": ""
+    },
+    {
+      "name": "Honeymoon package",
+      "duration": "5 nights, 6 days",
+      "desc": "Srinagar, Sonamarg, Gulmarg and Pahalgam, planned for couples.",
+      "price": ""
+    }
+  ],
+  "places": [
+    "Srinagar",
+    "Gulmarg",
+    "Pahalgam",
+    "Sonamarg",
+    "Yousmarg",
+    "Kargil",
+    "Leh Ladakh",
+    "Jammu",
+    "Katra"
+  ],
+  "guestsTitle": "Our guests on the road",
+  "guestsIntro": "Real trips with real travellers, from airport pickups to the mountains.",
+  "fleetTitle": "Our vehicles in pictures",
+  "fleetIntro": "Clean, well-kept cars, Tempo Travellers and coaches. Tap any photo to see it full size.",
+  "guests": [
+    {
+      "file": "guests-lake-1.jpg",
+      "alt": "Guests in Kashmiri dress by the lake in Srinagar",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "guests-lake-2.jpg",
+      "alt": "A couple enjoying their Kashmir tour",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "guests-lake-3.jpg",
+      "alt": "Happy tourists on the lakeside in Kashmir",
+      "w": 1600,
+      "h": 1067
+    }
+  ],
+  "fleet": [
+    {
+      "file": "traveller-front.jpg",
+      "alt": "Tempo Traveller for group tours in Kashmir",
+      "w": 900,
+      "h": 1600
+    },
+    {
+      "file": "traveller-details.jpg",
+      "alt": "Tempo Traveller outside and inside",
+      "w": 1440,
+      "h": 1440
+    },
+    {
+      "file": "traveller-details-2.jpg",
+      "alt": "Tempo Traveller seating and luggage space",
+      "w": 1440,
+      "h": 1440
+    },
+    {
+      "file": "traveller-side.jpg",
+      "alt": "Tempo Traveller side view",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "file": "suv-meadow.jpg",
+      "alt": "White SUV taxi in a Kashmir mountain meadow",
+      "w": 721,
+      "h": 1600
+    },
+    {
+      "file": "suv-pine-road.jpg",
+      "alt": "SUV taxi on a pine forest road in Kashmir",
+      "w": 1600,
+      "h": 721
+    },
+    {
+      "file": "suv-mountain-road.jpg",
+      "alt": "SUV taxi on a Kashmir mountain road",
+      "w": 1600,
+      "h": 721
+    },
+    {
+      "file": "suv-rear.jpg",
+      "alt": "SUV taxi ready for pickup in Srinagar",
+      "w": 1186,
+      "h": 1599
+    },
+    {
+      "file": "maruti-suzuki.jpg",
+      "alt": "Maruti Suzuki cab for small families",
+      "w": 1196,
+      "h": 1600
+    },
+    {
+      "file": "tavera-front.jpg",
+      "alt": "Chevrolet Tavera taxi in Srinagar",
+      "w": 720,
+      "h": 1280
+    },
+    {
+      "file": "tavera-green.jpg",
+      "alt": "Tavera for Kashmir sightseeing trips",
+      "w": 720,
+      "h": 1280
+    },
+    {
+      "file": "coach-bus.jpg",
+      "alt": "Coach bus for large groups in Kashmir",
+      "w": 720,
+      "h": 1280
+    },
+    {
+      "file": "coach-mountains.jpg",
+      "alt": "Tourist coach in the Kashmir mountains",
+      "w": 720,
+      "h": 1280
+    },
+    {
+      "file": "red-bus.jpg",
+      "alt": "Group tourist bus in Jammu and Kashmir",
+      "w": 906,
+      "h": 1280
+    },
+    {
+      "file": "bus-interior.jpg",
+      "alt": "Coach bus interior seats",
+      "w": 960,
+      "h": 1280
+    },
+    {
+      "file": "seats-interior.jpg",
+      "alt": "Comfortable passenger seats inside our vehicle",
+      "w": 737,
+      "h": 1600
+    }
+  ],
+  "faqTitle": "Frequently asked questions",
+  "faqs": [
+    {
+      "q": "Do you provide airport pickup and drop in Srinagar?",
+      "a": "Yes. We do pickup and drop at Srinagar Airport, Srinagar Bus Stand and Srinagar hotels, and also at Jammu Airport, Jammu Railway Station and Katra hotels."
+    },
+    {
+      "q": "Which places in Kashmir do you cover?",
+      "a": "We run taxis and tours to Srinagar, Gulmarg, Pahalgam, Sonamarg, Yousmarg, Kargil, Leh Ladakh, Jammu and Katra."
+    },
+    {
+      "q": "Which vehicles can I book?",
+      "a": "You can book a Toyota Innova, Tavera, Toyota Qualis, Tata Indigo or Tempo Traveller, and we also have coaches for large groups."
+    },
+    {
+      "q": "How do I book a taxi?",
+      "a": "Fill in the booking form on this page and tap Book on WhatsApp. Your details go to our WhatsApp chat and we reply with the fare. You can also call +91 97972 66548."
+    },
+    {
+      "q": "Do you offer Kashmir tour packages?",
+      "a": "Yes. We offer a 4 nights, 5 days houseboat package and a 5 nights, 6 days honeymoon package covering Srinagar, Sonamarg, Gulmarg and Pahalgam."
+    }
+  ],
+  "policiesTitle": "Policies",
+  "policiesIntro": "Last updated December 2026. Please read these before you travel with us.",
+  "policies": [
+    {
+      "title": "Booking policy",
+      "body": "Details sent through the booking form are a request. Your booking is confirmed once we agree the route, date, vehicle and fare with you on WhatsApp or by phone.\n\nPlease give an accurate pickup place, date and number of passengers. Fares are quoted before travel, and extra stops or a change of route can change the fare."
+    },
+    {
+      "title": "Payment, cancellation and refunds",
+      "body": "The payment method, any advance payment, and the cancellation and refund terms are agreed with you when you book, before you travel.\n\nIf your plans change, please tell us as early as you can so we can arrange the vehicle for another guest."
+    },
+    {
+      "title": "Travel conditions and safety",
+      "body": "Roads in Kashmir and Ladakh can be slowed or closed by snow, rain, landslides or official orders. Journey times are estimates only. If a route is closed we will suggest another one, and the fare may change.\n\nPassengers should wear seat belts, follow the driver's safety advice and not carry illegal or dangerous goods. Please check the vehicle for your belongings when you leave."
+    },
+    {
+      "title": "Privacy policy",
+      "body": "When you use the booking form we ask for your name, pickup place, destination, date, number of passengers and vehicle choice. The form does not save this on a server. It opens WhatsApp with your details written in a message, and you send it to us yourself. WhatsApp's own privacy terms apply to that message.\n\nWe use your details only to reply to you, quote a fare and arrange your trip. We do not sell them. This website does not use cookies or analytics at the moment. It loads fonts from Google Fonts, which may receive your IP address.\n\nTo ask us to delete your details, email qalalltourtravels@gmail.com."
+    },
+    {
+      "title": "Terms of use",
+      "body": "The information on this website is general. Fares, vehicle availability and routes are confirmed only when you book. Photos show our vehicles and guests and may differ slightly from the vehicle assigned to you. We may update this website and these policies from time to time."
+    }
+  ],
+  "contactTitle": "Talk to us",
+  "contactText": "Call or message to check availability and get a fare.",
+  "officeTitle": "Office"
+}
