@@ -90,6 +90,16 @@
       "name": "Tempo Traveller",
       "desc": "For larger groups and family gatherings.",
       "price": ""
+    },
+    {
+      "name": "toyota fortuner",
+      "desc": "",
+      "price": "Rs 6000 per day"
+    },
+    {
+      "name": "",
+      "desc": "",
+      "price": ""
     }
   ],
   "packagesTitle": "Tour packages",
