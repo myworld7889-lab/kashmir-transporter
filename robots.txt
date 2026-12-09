@@ -3,4 +3,4 @@ Allow: /
 Disallow: /template.html
 Disallow: /content.json
 
-Sitemap: https://www.kashmirtransporter.com/sitemap.xml
+Sitemap: https://www.kashmirtransport.com/sitemap.xml
